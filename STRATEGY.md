@@ -9,13 +9,15 @@ That arithmetic punishes churn: reacting to single 15-minute candles trades
 hundreds of times and pays the fee away. This bot instead:
 
 - **Enters rarely.** Only when an asset's BTC-quoted close is up at least
-  0.2% over the last 32 steps (8 hours) and its 8-step EMA is above its
-  32-step EMA.
-- **Sizes for the drawdown term.** Each entry is 40% of total holdings, at
-  most two positions, and total exposure (including pending buys) is capped
-  at 80% of equity, so a single bad leg cannot dominate the equity curve.
-- **Exits wide.** A position is sold in full only on a 3% trailing stop from
-  its highest close since entry, or a 2.5% loss from its fill price. After
+  0.3% over the last 32 steps (8 hours) and its 12-step EMA is above its
+  48-step EMA.
+- **Sizes for the drawdown term.** Each entry is 50% of total holdings, at
+  most two positions, so exposure is split across two assets rather than
+  concentrated in one leg.
+- **Exits wide.** A position is sold in full only on a 5% trailing stop from
+  its highest close since entry, or a 5% loss from its fill price. Tighter
+  stops were tested and rejected: at 15-minute volatility they exit on
+  noise, pay the fee again on re-entry, and score worse. After
   an exit the asset cools down for 48 steps (12 hours) before it can be
   re-entered, which prevents stop-out/re-entry whipsaw.
 - **Stops buying late.** No new entries after step 280 of 288; a position

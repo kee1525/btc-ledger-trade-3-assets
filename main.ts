@@ -18,14 +18,14 @@ const SCALE = 1_000_000_000_000n; // pBTC per BTC, and quantity units per asset 
 
 // Strategy parameters (see STRATEGY.md).
 const LOOKBACK = 32; // steps (8 hours) for the trend return
-const ENTRY_RETURN = 0.002; // minimum lookback return to enter
-const FAST = 8; // EMA spans, in steps
-const SLOW = 32;
-const BUY_PCT = 40; // percent of total holdings per entry
+const ENTRY_RETURN = 0.003; // minimum lookback return to enter
+const FAST = 12; // EMA spans, in steps
+const SLOW = 48;
+const BUY_PCT = 50; // percent of total holdings per entry
 const MAX_POSITIONS = 2;
-const MAX_EXPOSURE = 0.8; // fraction of equity, pending buys included
-const TRAIL_STOP = 0.03; // exit if close falls this far below its peak since entry
-const STOP_LOSS = 0.025; // exit if close falls this far below the fill price
+const MAX_EXPOSURE = 1.0; // fraction of equity, pending buys included
+const TRAIL_STOP = 0.05; // exit if close falls this far below its peak since entry
+const STOP_LOSS = 0.05; // exit if close falls this far below the fill price
 const COOLDOWN = 48; // steps before re-entering an asset after an exit
 const LAST_BUY_STEP = 280; // of 288; a later buy has almost no time to work
 const FORCED_STEP = 240; // if nothing has traded by here, take one small position
